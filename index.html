@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CorretorPRO — sua opinião importa</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F5F0;
+    --card: #FFFFFF;
+    --ink: #1A1916;
+    --muted: #6B6860;
+    --accent: #1A472A;
+    --accent-light: #E8F0EA;
+    --border: #E2DED8;
+    --danger: #C0392B;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    padding: 0 16px 80px;
+  }
+
+  .wrap {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .header {
+    padding: 52px 0 40px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 18px;
+  }
+
+  .headline {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 6vw, 40px);
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+
+  .headline em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .intro {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--muted);
+    border-left: 2px solid var(--accent);
+    padding-left: 16px;
+  }
+
+  /* DORES */
+  .dores-section {
+    margin: 40px 0;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.15s forwards;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  .dores-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .dor-item {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .dor-item::before {
+    content: "—";
+    color: var(--accent);
+    flex-shrink: 0;
+    font-weight: 500;
+  }
+
+  /* FEATURES */
+  .features-section {
+    margin: 40px 0;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.25s forwards;
+  }
+
+  .features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .feature-row {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  .feat-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* FORM */
+  .form-section {
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.35s forwards;
+  }
+
+  .form-card {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 24px;
+  }
+
+  .form-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .form-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  .field {
+    margin-bottom: 18px;
+  }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+
+  label span {
+    color: var(--danger);
+    margin-left: 2px;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  textarea,
+  select {
+    width: 100%;
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 90px;
+    line-height: 1.6;
+  }
+
+  /* RATING */
+  .rating-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .rating-btn {
+    flex: 1;
+    min-width: 44px;
+    padding: 10px 6px;
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+
+  .rating-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .rating-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* CHECKBOX FEATURES */
+  .check-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+    user-select: none;
+  }
+
+  .check-item:hover { border-color: var(--accent); }
+  .check-item.checked { border-color: var(--accent); background: var(--accent-light); color: var(--accent); }
+
+  .check-box {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+
+  .check-item.checked .check-box {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .check-item.checked .check-box::after {
+    content: "✓";
+    color: #fff;
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  /* SUBMIT */
+  .btn-submit {
+    width: 100%;
+    padding: 15px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: opacity 0.2s, transform 0.1s;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-submit:hover { opacity: 0.9; }
+  .btn-submit:active { transform: scale(0.99); }
+  .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* SUCCESS */
+  .success-state {
+    display: none;
+    text-align: center;
+    padding: 40px 24px;
+  }
+
+  .success-state.visible { display: block; }
+
+  .success-icon {
+    width: 56px;
+    height: 56px;
+    background: var(--accent-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 24px;
+  }
+
+  .success-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+
+  .success-sub {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* PROGRESS */
+  .progress-bar {
+    height: 2px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .divider {
+    height: 0.5px;
+    background: var(--border);
+    margin: 22px 0;
+  }
+
+  /* ANIMAÇÕES */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px) {
+    .dores-grid, .check-grid { grid-template-columns: 1fr; }
+    .rating-group { gap: 5px; }
+    .rating-btn { padding: 9px 4px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <p class="eyebrow">CorretorPRO IA — pesquisa de validação</p>
+    <h1 class="headline">Oi, corretor.<br>Posso te pedir <em>2 minutos?</em></h1>
+    <p class="intro">
+      Estou desenvolvendo um app criado especificamente pra corretor autônomo — não pra imobiliária.
+      Quero entender suas dores reais antes de lançar. Sua resposta molda o produto.
+    </p>
+  </div>
+
+  <!-- DORES -->
+  <div class="dores-section">
+    <p class="section-label">O que o app resolve</p>
+    <div class="dores-grid">
+      <div class="dor-item">Leads sem qualidade tomando seu tempo</div>
+      <div class="dor-item">Agenda de visitas caótica e no-shows</div>
+      <div class="dor-item">Burocracia de contratos e documentação</div>
+      <div class="dor-item">Comissão atrasada sem transparência</div>
+      <div class="dor-item">Clientes sem retorno após a assinatura</div>
+      <div class="dor-item">Portfólio de imóveis espalhado no WhatsApp</div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="features-section">
+    <p class="section-label">O que planejamos construir</p>
+    <div class="features-list">
+      <div class="feature-row"><div class="feat-dot"></div>CRM com funil de leads e follow-up automático via WhatsApp</div>
+      <div class="feature-row"><div class="feat-dot"></div>Agenda inteligente com confirmação e lembrete automático</div>
+      <div class="feature-row"><div class="feat-dot"></div>Gerador de contratos por IA + assinatura eletrônica</div>
+      <div class="feature-row"><div class="feat-dot"></div>Painel financeiro de comissões a receber e histórico</div>
+      <div class="feature-row"><div class="feat-dot"></div>Portal do cliente: acompanha tudo em tempo real</div>
+      <div class="feature-row"><div class="feat-dot"></div>CRECI verificado com QR code + perfil público compartilhável</div>
+      <div class="feature-row"><div class="feat-dot"></div>Gestão de carteira de imóveis com descrição gerada por IA</div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-section">
+    <div class="form-card">
+      <p class="form-title">Agora é a sua vez</p>
+      <p class="form-sub">5 perguntas rápidas. Sem enrolação.</p>
+
+      <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+      <form id="pesquisa" novalidate>
+
+        <!-- Q1: Identificação -->
+        <div class="field">
+          <label>Seu nome <span>*</span></label>
+          <input type="text" id="nome" placeholder="Como te chamam" required>
+        </div>
+
+        <div class="field">
+          <label>WhatsApp <span>*</span></label>
+          <input type="tel" id="whatsapp" placeholder="(11) 99999-9999" required>
+        </div>
+
+        <div class="field">
+          <label>Cidade onde atua <span>*</span></label>
+          <input type="text" id="cidade" placeholder="Ex: Salvador, BA">
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Q2: Dor principal -->
+        <div class="field">
+          <label>Qual é o seu maior problema hoje como corretor? <span>*</span></label>
+          <textarea id="dor_principal" placeholder="Me conta sem filtro. Quanto mais detalhe, melhor." required></textarea>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Q3: Features que mais interessam -->
+        <div class="field">
+          <label>Das funcionalidades listadas, quais te interessam mais? <span>*</span></label>
+          <div class="check-grid" id="features-check">
+            <div class="check-item" data-val="crm"><div class="check-box"></div>CRM de leads com IA</div>
+            <div class="check-item" data-val="agenda"><div class="check-box"></div>Agenda de visitas</div>
+            <div class="check-item" data-val="contratos"><div class="check-box"></div>Contratos por IA</div>
+            <div class="check-item" data-val="financeiro"><div class="check-box"></div>Painel financeiro</div>
+            <div class="check-item" data-val="portal_cliente"><div class="check-box"></div>Portal do cliente</div>
+            <div class="check-item" data-val="creci"><div class="check-box"></div>CRECI verificado</div>
+            <div class="check-item" data-val="carteira"><div class="check-box"></div>Carteira de imóveis</div>
+            <div class="check-item" data-val="whatsapp_ia"><div class="check-box"></div>WhatsApp com IA</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Q4: O que falta -->
+        <div class="field">
+          <label>Que funcionalidade você gostaria que o app tivesse e não mencionamos?</label>
+          <textarea id="sugestao" placeholder="Pode ser qualquer coisa. Essa pergunta é a mais importante pra nós." style="min-height:80px"></textarea>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Q5: Intenção de uso -->
+        <div class="field">
+          <label>Se esse app existisse hoje, você usaria? <span>*</span></label>
+          <div class="rating-group" id="usaria-group">
+            <button type="button" class="rating-btn" data-val="com_certeza">Com certeza</button>
+            <button type="button" class="rating-btn" data-val="provavelmente">Provavelmente</button>
+            <button type="button" class="rating-btn" data-val="talvez">Talvez</button>
+            <button type="button" class="rating-btn" data-val="nao">Não</button>
+          </div>
+        </div>
+
+        <!-- Q6: Quanto pagaria -->
+        <div class="field">
+          <label>Quanto pagaria por mês por uma ferramenta assim?</label>
+          <div class="rating-group" id="preco-group">
+            <button type="button" class="rating-btn" data-val="ate50">Até R$50</button>
+            <button type="button" class="rating-btn" data-val="50a100">R$50–100</button>
+            <button type="button" class="rating-btn" data-val="100a200">R$100–200</button>
+            <button type="button" class="rating-btn" data-val="mais200">+R$200</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btn-submit">Enviar minha resposta →</button>
+
+      </form>
+
+      <!-- SUCCESS -->
+      <div class="success-state" id="success">
+        <div class="success-icon">✓</div>
+        <h2 class="success-title">Valeu, <span id="nome-ok"></span>!</h2>
+        <p class="success-sub">Sua resposta foi registrada.<br>Você vai ser um dos primeiros a saber quando o CorretorPRO lançar — e vai ter acesso especial por ter participado desde o início.</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const WEBHOOK = 'https://formspree.io/f/xlgvnkjl';
+
+  const featuresEl = document.querySelectorAll('#features-check .check-item');
+  const usariaGroup = document.querySelectorAll('#usaria-group .rating-btn');
+  const precoGroup = document.querySelectorAll('#preco-group .rating-btn');
+  const progressEl = document.getElementById('progress');
+
+  let selectedFeatures = [];
+  let selectedUsaria = '';
+  let selectedPreco = '';
+
+  featuresEl.forEach(el => {
+    el.addEventListener('click', () => {
+      el.classList.toggle('checked');
+      const val = el.dataset.val;
+      if (el.classList.contains('checked')) {
+        selectedFeatures.push(val);
+      } else {
+        selectedFeatures = selectedFeatures.filter(v => v !== val);
+      }
+      updateProgress();
+    });
+  });
+
+  function handleGroup(buttons, callback) {
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        callback(btn.dataset.val);
+        updateProgress();
+      });
+    });
+  }
+
+  handleGroup(usariaGroup, v => selectedUsaria = v);
+  handleGroup(precoGroup, v => selectedPreco = v);
+
+  const fields = ['nome','whatsapp','dor_principal'];
+  fields.forEach(id => {
+    document.getElementById(id).addEventListener('input', updateProgress);
+  });
+
+  function updateProgress() {
+    let score = 0;
+    if (document.getElementById('nome').value.trim()) score += 20;
+    if (document.getElementById('whatsapp').value.trim()) score += 15;
+    if (document.getElementById('dor_principal').value.trim()) score += 25;
+    if (selectedFeatures.length > 0) score += 20;
+    if (selectedUsaria) score += 20;
+    progressEl.style.width = score + '%';
+  }
+
+  document.getElementById('pesquisa').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const nome = document.getElementById('nome').value.trim();
+    const whatsapp = document.getElementById('whatsapp').value.trim();
+    const cidade = document.getElementById('cidade').value.trim();
+    const dor = document.getElementById('dor_principal').value.trim();
+    const sugestao = document.getElementById('sugestao').value.trim();
+
+    if (!nome || !whatsapp || !dor || !selectedUsaria) {
+      alert('Preencha os campos obrigatórios (*)');
+      return;
+    }
+
+    const payload = {
+      nome,
+      whatsapp,
+      cidade,
+      dor_principal: dor,
+      features_interesse: selectedFeatures,
+      sugestao_feature: sugestao,
+      usaria: selectedUsaria,
+      preco_aceito: selectedPreco,
+      timestamp: new Date().toISOString()
+    };
+
+    const btn = document.getElementById('btn-submit');
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+
+    try {
+      await fetch(WEBHOOK, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      document.getElementById('pesquisa').style.display = 'none';
+      document.getElementById('nome-ok').textContent = nome.split(' ')[0];
+      document.getElementById('success').classList.add('visible');
+      progressEl.style.width = '100%';
+
+    } catch (err) {
+      console.error(err);
+      btn.disabled = false;
+      btn.textContent = 'Enviar minha resposta →';
+      alert('Erro ao enviar. Tente novamente.');
+    }
+  });
+</script>
+</body>
+</html>
